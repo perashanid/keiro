@@ -2,7 +2,7 @@ import type { Company } from "@/lib/types";
 
 // SEED DATA for the `Company` table (see prisma/seed.ts) — not the live
 // source for the Companies feature anymore. The app reads companies from
-// SQLite via src/lib/server/companies-db.ts / GET /api/companies, which also
+// Postgres via src/lib/server/companies-db.ts / GET /api/companies, which also
 // holds anything found live through "Discover companies" (Google Places).
 // This array exists so `npx prisma db seed` has real data to load, and so a
 // handful of client components that need a company name for a *person*

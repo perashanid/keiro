@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
-// Standard Next.js dev-mode singleton — avoids exhausting SQLite connections
+// Standard Next.js dev-mode singleton — avoids exhausting database connections
 // across hot reloads.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
