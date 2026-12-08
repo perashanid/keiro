@@ -333,7 +333,6 @@ const DEFAULT_FOOTER = {
     { title: "Platform", links: [{ label: "Integrations", href: "/integrations" }, { label: "API", href: "/api" }, { label: "Security" }, { label: "Status" }] },
     { title: "Company", links: [{ label: "About" }, { label: "Bangladesh", href: "#bangladesh" }, { label: "Contact", href: "#talk" }] },
   ],
-  note: "経路: route, path, course, way.",
 }
 
 const DEFAULT_VOLUMES = ["1–5", "6–20", "21–50", "50+"]
@@ -2696,7 +2695,7 @@ export default function KeiroLanding({
   nav = DEFAULT_NAV,
   login = { label: "Log in", href: "/dashboard" },
   action = { label: "Start prospecting", href: "/dashboard" },
-  announcement = { label: "経路 · Find. Connect. Grow.", href: "#product" },
+  announcement = null,
   title = "Find the businesses that matter.\nReach the people who decide.",
   subtitle = "Keiro maps Bangladesh's business landscape (companies, decision-makers, and the route between them) so your team spends time on conversations, not searches.",
   primaryAction = { label: "Start prospecting", href: "/dashboard" },
