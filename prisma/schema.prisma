@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -52,4 +52,22 @@ model PlacesSearchCache {
   fetchedAt DateTime @default(now())
 
   @@unique([sector, location])
+}
+
+// Gmail send safety, checked server-side on every send (src/lib/server/
+// gmail-safety-store.ts). Kept in the database, not on disk, so it survives
+// serverless invocations and redeploys.
+
+// An address that clicked unsubscribe. Stored lowercased.
+model EmailSuppression {
+  email     String   @id
+  createdAt DateTime @default(now())
+}
+
+// One row per successful send, for the daily sending limit.
+model EmailSend {
+  id     String   @id @default(cuid())
+  sentAt DateTime @default(now())
+
+  @@index([sentAt])
 }
