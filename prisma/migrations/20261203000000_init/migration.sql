@@ -1,6 +1,9 @@
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
+
 -- CreateTable
 CREATE TABLE "Company" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "legalName" TEXT,
     "website" TEXT NOT NULL,
@@ -22,17 +25,37 @@ CREATE TABLE "Company" (
     "logoInitials" TEXT NOT NULL,
     "source" TEXT NOT NULL DEFAULT 'curated',
     "placeId" TEXT,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Company_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "PlacesSearchCache" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "sector" TEXT NOT NULL,
     "location" TEXT NOT NULL,
     "companyIds" TEXT NOT NULL,
-    "fetchedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    "fetchedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "PlacesSearchCache_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "EmailSuppression" (
+    "email" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "EmailSuppression_pkey" PRIMARY KEY ("email")
+);
+
+-- CreateTable
+CREATE TABLE "EmailSend" (
+    "id" TEXT NOT NULL,
+    "sentAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "EmailSend_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
@@ -46,3 +69,7 @@ CREATE INDEX "Company_division_idx" ON "Company"("division");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "PlacesSearchCache_sector_location_key" ON "PlacesSearchCache"("sector", "location");
+
+-- CreateIndex
+CREATE INDEX "EmailSend_sentAt_idx" ON "EmailSend"("sentAt");
+

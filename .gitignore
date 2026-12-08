@@ -37,10 +37,7 @@ yarn-error.log*
 # vercel
 .vercel
 
-# local file-backed demo store (see src/lib/server) — not for production
-/.data
-
-# SQLite database + Prisma migration lock (the schema itself is versioned)
+# local SQLite files from before the move to Postgres
 /prisma/*.db
 /prisma/*.db-journal
 
